@@ -164,6 +164,10 @@ export async function verifyChangesets(
 
     const allowedBumps = isPreRelease ? ['patch', 'minor', 'major'] : ['patch'];
 
+    const allowedText = isPreRelease
+  ? '"patch", "minor", and "major" are allowed'
+  : 'only "patch" is allowed';
+
     const invalidVersionBumps = Object.entries(changeset.versionBumps).filter(
       ([, versionBump]) => !allowedBumps.includes(versionBump),
     );
@@ -171,7 +175,7 @@ export async function verifyChangesets(
     if (invalidVersionBumps.length > 0) {
       throw Object.assign(
         new Error(
-          `Invalid .changeset file - invalid version bump (only "patch" is allowed, see https://ai-sdk.dev/docs/migration-guides/versioning). To bypass, add one of the following labels: ${BYPASS_LABELS.join(', ')}`,
+          `Invalid .changeset file - invalid version bump (${allowedText}, see https://ai-sdk.dev/docs/migration-guides/versioning). To bypass, add one of the following labels: ${BYPASS_LABELS.join(', ')}`,
         ),
 
         { path, frontmatter: changeset.frontmatter },
